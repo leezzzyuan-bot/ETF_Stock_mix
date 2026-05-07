@@ -1,0 +1,36 @@
+[project]
+name = "crewai-framework"
+version = "0.1.0"
+description = "A standardized CrewAI multi-agent collaboration framework"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "crewai>=0.86.0,<1.0.0",
+    "crewai-tools>=0.17.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.7.0",
+    "pre-commit>=3.8.0",
+]
+
+[build-system]
+requires = ["setuptools>=75.0.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

@@ -1,0 +1,319 @@
+# ETF 策略规则配置
+# 每只 ETF 的决策树规则
+# 规则顺序 = 优先级：veto/否决类规则必须排在普通规则之前
+#
+# action 方向说明:
+#   可加仓 / 减仓 / 锁仓 / 观望 / 禁买 / 暂停 / 减仓→A500 / 斩仓→A500 / 转移
+
+strategy_rules:
+  "512890":  # 红利低波
+    - trigger: "IOPV溢价>0.5%"
+      scenario: "拥挤"
+      action: "禁买"
+      detail: "绝对不买，拒接飞刀"
+      direction: "禁买"
+      emoji: "🚫"
+      is_veto: true
+
+    - trigger: "PMI连续2月≥50且过热"
+      scenario: "过热转移"
+      action: "转移"
+      detail: "经济过热，避险需求消退，减仓转A500"
+      direction: "减仓→A500"
+      emoji: "🔄"
+      priority_over_bond: true
+
+    - trigger: "中债<1.8%"
+      scenario: "资产荒"
+      action: "绝对锁仓"
+      detail: "坚定持有，享受利差虹吸，不卖"
+      direction: "不动"
+      emoji: "🔒"
+
+    - trigger: "1.8%≤中债≤2.0%"
+      scenario: "平稳期"
+      action: "观望"
+      detail: "维持现有仓位，不增不减"
+      direction: "不动"
+      emoji: "👀"
+
+    - trigger: "中债>2.0%"
+      scenario: "收紧期"
+      action: "撤退"
+      detail: "股息优势削弱，分批减仓"
+      direction: "减仓"
+      emoji: "📉"
+
+  "515180":  # 纯红利
+    - trigger: "IOPV溢价>0.5%"
+      scenario: "拥挤"
+      action: "禁买"
+      detail: "绝对不买，拒接飞刀"
+      direction: "禁买"
+      emoji: "🚫"
+      is_veto: true
+
+    - trigger: "PMI连续2月≥50且过热"
+      scenario: "过热转移"
+      action: "转移"
+      detail: "经济过热，果断减仓转A500"
+      direction: "减仓→A500"
+      emoji: "🔄"
+      priority_over_bond: true
+
+    - trigger: "中债<1.8%"
+      scenario: "资产荒"
+      action: "绝对锁仓"
+      detail: "坚定持有，享受纯粹利差"
+      direction: "不动"
+      emoji: "🔒"
+
+    - trigger: "1.8%≤中债≤2.0%"
+      scenario: "平稳期"
+      action: "观望"
+      detail: "维持现有仓位"
+      direction: "不动"
+      emoji: "👀"
+
+    - trigger: "中债>2.0%"
+      scenario: "收紧期"
+      action: "撤退"
+      detail: "分批减仓撤退"
+      direction: "减仓"
+      emoji: "📉"
+
+  "159758":  # 红利质量
+    - trigger: "连续6周+跑输A500且幅度>3%"
+      scenario: "因子彻底失效"
+      action: "分3批减仓"
+      detail: "质量因子长期溃散，分3批卖出(每批1/3)，转投A500"
+      direction: "减仓→A500"
+      emoji: "🔥"
+      is_veto: true
+
+    - trigger: "连续4周跑输A500"
+      scenario: "橙色预警"
+      action: "禁止加仓"
+      detail: "因子持续走弱，暂停一切加仓操作，密切监控"
+      direction: "不加仓"
+      emoji: "🔶"
+
+    - trigger: "连续2周跑输A500"
+      scenario: "黄色预警"
+      action: "警惕观察"
+      detail: "因子短期走弱，不操作但提高关注"
+      direction: "观察"
+      emoji: "⚠️"
+
+    - trigger: "PMI连续2月≥50且增幅≤0.3"
+      scenario: "温和复苏"
+      action: "协同进攻"
+      detail: "豁免减仓，同步加仓"
+      direction: "可加仓"
+      emoji: "📈"
+
+    - trigger: "PMI连续2月≥50且增幅>0.5"
+      scenario: "过热"
+      action: "强制切换"
+      detail: "停止交易，切至A500"
+      direction: "斩仓→A500"
+      emoji: "⚡"
+
+    - trigger: "连续跑赢A500"
+      scenario: "因子有效"
+      action: "维持增配"
+      detail: "Alpha有效，按计划持有"
+      direction: "不动"
+      emoji: "✅"
+
+  "159941":  # 纳指
+    - trigger: "科技股财报暴雷跌>2%"
+      scenario: "分子崩盘"
+      action: "熔断静默"
+      detail: "无视美债位置，当日绝对禁止加仓"
+      direction: "暂停"
+      emoji: "🛑"
+      is_veto: true
+
+    - trigger: "美债>4.3%"
+      scenario: "强压制"
+      action: "锁仓/暂停"
+      detail: "仅保留底仓，暂停重仓加仓"
+      direction: "不加仓"
+      emoji: "🔒"
+
+    - trigger: "4.0%≤美债≤4.3%"
+      scenario: "震荡"
+      action: "定投"
+      detail: "不新增重仓，仅小额定投"
+      direction: "小额定投"
+      emoji: "💧"
+
+    - trigger: "美债<4.0%"
+      scenario: "宽松"
+      action: "进攻"
+      detail: "估值压制解除，恢复正常加仓"
+      direction: "可加仓"
+      emoji: "📈"
+
+  "513180":  # 恒科
+    - trigger: "南向连续3日净流出"
+      scenario: "分子崩盘"
+      action: "熔断"
+      detail: "暂停加仓"
+      direction: "暂停"
+      emoji: "🛑"
+      is_veto: true
+
+    - trigger: "美债>4.3%"
+      scenario: "强压制"
+      action: "防守"
+      detail: "不重仓，仅留底仓"
+      direction: "不加仓"
+      emoji: "🔒"
+
+    - trigger: "美债<4.3%+南向流入+政策利好"
+      scenario: "独立进攻"
+      action: "可独立大额加仓"
+      detail: "无须参考纳指"
+      direction: "可加仓"
+      emoji: "📈"
+
+    - trigger: "南向连续流出+监管收紧"
+      scenario: "撤退"
+      action: "暂停加仓"
+      detail: "仅保留底仓"
+      direction: "减仓/不加"
+      emoji: "📉"
+
+  "563360":  # A500
+    - trigger: "国家级强刺激"
+      scenario: "紧急右侧满仓"
+      action: "40%-50%主攻仓"
+      detail: "万亿刺激，A500获紧急满仓权(override)"
+      direction: "加仓"
+      emoji: "🚀"
+      is_override: true
+
+    - trigger: "PMI连续2月≥50且增幅≤0.3"
+      scenario: "温和进攻"
+      action: "20%-30%卫星仓"
+      detail: "经济温和复苏，A500阶梯加仓"
+      direction: "加仓"
+      emoji: "🎯"
+
+    - trigger: "PMI连续2月≥50且增幅>0.5"
+      scenario: "全面进攻"
+      action: "40%-50%主攻仓"
+      detail: "经济过热确认，大幅提仓"
+      direction: "加仓"
+      emoji: "🔥"
+
+    - trigger: "PMI<50"
+      scenario: "衰退观望"
+      action: "≤10%观察仓"
+      detail: "PMI低于荣枯线，绝对禁止左侧抄底"
+      direction: "观望"
+      emoji: "🧊"
+
+    - trigger: "PMI中间态"
+      scenario: "中性"
+      action: "维持现有仓位"
+      detail: "PMI≥50但未连续2月，或增幅0.3-0.5中间态"
+      direction: "维持"
+      emoji: "🛰️"
+
+# ============================================================
+# 宏观指标阈值规则
+# ============================================================
+indicators:
+  us_bond_10y:
+    name: "美债10Y收益率"
+    unit: "%"
+    governs: ["159941", "513180"]
+    thresholds:
+      - condition: ">4.3%"
+        label: "强压制"
+        min: 4.3
+        max: 99
+      - condition: "4.0%-4.3%"
+        label: "震荡"
+        min: 4.0
+        max: 4.3
+      - condition: "<4.0%"
+        label: "宽松"
+        min: -99
+        max: 4.0
+
+  cn_bond_10y:
+    name: "中债10Y收益率"
+    unit: "%"
+    governs: ["512890", "515180"]
+    thresholds:
+      - condition: "<1.8%"
+        label: "资产荒"
+        min: -99
+        max: 1.8
+      - condition: "1.8%-2.0%"
+        label: "平稳"
+        min: 1.8
+        max: 2.0
+      - condition: ">2.0%"
+        label: "收紧"
+        min: 2.0
+        max: 99
+
+  pmi:
+    name: "制造业PMI"
+    unit: ""
+    governs: ["563360", "159758", "512890", "515180"]
+    thresholds:
+      - condition: "连续2月≥50且增幅≤0.3"
+        label: "温和复苏"
+        min: 50
+        max: 99
+        delta_max: 0.3
+        consec: true
+      - condition: "连续2月≥50且增幅>0.5"
+        label: "过热/强复苏"
+        min: 50
+        max: 99
+        delta_min: 0.5
+        consec: true
+      - condition: "<50"
+        label: "衰退"
+        min: -99
+        max: 50
+
+  relative_strength:
+    name: "159758 vs A500强弱"
+    unit: ""
+    governs: ["159758"]
+    thresholds:
+      - condition: "跑赢A500"
+        label: "因子有效"
+        value: "outperform"
+      - condition: "连续1周跑输"
+        label: "观察"
+        value: "underperform_1w"
+      - condition: "连续2周跑输"
+        label: "预警"
+        value: "underperform_2w"
+      - condition: "连续4周跑输"
+        label: "橙色预警"
+        value: "underperform_4w"
+      - condition: "连续6周+跑输幅度>3%"
+        label: "触发减仓"
+        value: "underperform_6w"
+
+  southbound:
+    name: "南向资金"
+    unit: ""
+    governs: ["513180"]
+    thresholds:
+      - condition: "连续流入+政策利好"
+        label: "独立进攻"
+        value: "inflow_policy"
+      - condition: "连续流出+监管收紧"
+        label: "撤退"
+        value: "outflow_tight"
