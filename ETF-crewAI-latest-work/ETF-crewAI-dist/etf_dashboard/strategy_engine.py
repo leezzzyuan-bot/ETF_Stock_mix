@@ -7,8 +7,12 @@
 4. PMI温和/过热轨道都需要"连续2月≥50"前提
 """
 
-from config import INDICATORS, STRATEGY_RULES, ETF_MAP
-from data_manager import load_observations, get_observation_dates, save_attribution
+try:
+    from .config import INDICATORS, STRATEGY_RULES, ETF_MAP
+    from .data_manager import load_observations, get_observation_dates, save_attribution
+except ImportError:
+    from config import INDICATORS, STRATEGY_RULES, ETF_MAP
+    from data_manager import load_observations, get_observation_dates, save_attribution
 from datetime import date
 
 

@@ -2,7 +2,7 @@
 
 > **基于CrewAI多智能体的ETF量化投资分析平台**
 > 
-> 项目路径: `/Users/lilian/Documents/AI-Projects/ETF-crewAI`
+> 项目路径: 解压后的项目根目录 `ETF-crewAI-dist`
 > 自动化调度: WorkBuddy (工作日 15:30 策略信号, 周日 20:00 周报)
 > 通知渠道: 微信ClawBot
 
@@ -76,10 +76,8 @@
 
 1. **启动Dashboard**:
    ```bash
-   cd /Users/lilian/Documents/AI-Projects/ETF-crewAI
-   source .venv/bin/activate
-   cd etf_dashboard
-   streamlit run "🏠_首页.py"
+   cd ETF-crewAI-dist
+   ./start_streamlit.sh
    ```
 
 2. **输入当日宏观指标**（盘前观测页面）:
@@ -248,20 +246,17 @@ Step 4: 📋 投资策略师
 
 ```bash
 # 方式1: 一键启动（推荐）
-cd /Users/lilian/Documents/AI-Projects/ETF-crewAI
+cd ETF-crewAI-dist
 chmod +x start_etf_dashboard.command
 open start_etf_dashboard.command  # Mac双击运行
 
 # 方式2: 命令行启动
-cd /Users/lilian/Documents/AI-Projects/ETF-crewAI
-source .venv/bin/activate
-cd etf_dashboard
-streamlit run "🏠_首页.py" --server.port 8501
+cd ETF-crewAI-dist
+./start_streamlit.sh
 
 # 方式3: 后端API（开发用）
-cd /Users/lilian/Documents/AI-Projects/ETF-crewAI/backend
-source ../.venv/bin/activate
-uvicorn main:app --host 0.0.0.0 --port 8000
+cd ETF-crewAI-dist
+./start_backend.sh
 ```
 
 ### 访问地址

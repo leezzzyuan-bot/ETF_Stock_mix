@@ -1,8 +1,8 @@
 # 📊 ETF-crewAI & stock-analysis-docs 项目融合优化报告
 
 > **生成日期**: 2026-05-05
-> **项目路径**: /Users/lilian/Documents/AI-Projects/ETF-crewAI
-> **stock-analysis-docs路径**: /Users/lilian/Documents/AI-Projects/stock-analysis-docs-main
+> **项目路径**: 解压后的 `ETF-crewAI-dist`
+> **stock-analysis-docs路径**: `ETF-crewAI-dist/stock-analysis-docs`
 
 ---
 
@@ -41,7 +41,7 @@ ETF-crewAI/
 **架构**: 纯Markdown文档库 + 手动Web抓取
 
 ```
-stock-analysis-docs-main/
+stock-analysis-docs/
 ├── daily-reports/        # 每日分析报告（手动生成）
 ├── thematic-reports/     # 专题研究报告
 ├── learning-notes/       # 学习笔记（巴菲特/量价/段永平）
@@ -82,7 +82,7 @@ stock-analysis-docs-main/
 
 #### 2. ETF-crewAI 环境修复
 
-- 修正 `start_etf_dashboard.command` 中的旧路径（Playground/new project → AI-Projects/ETF-crewAI）
+- 修正 `start_etf_dashboard.command` 中的旧硬编码路径，改为随解压目录自动定位
 - AKShare数据获取测试通过
 
 ---
@@ -293,14 +293,14 @@ SQLite持久化存储：
 
 **后端（FastAPI 8000）**:
 ```bash
-cd ~/Documents/AI-Projects/ETF-crewAI
+cd ETF-crewAI-dist
 source .venv/bin/activate
 python3 -m backend.main
 ```
 
 **前端（Next.js 3000）**:
 ```bash
-cd ~/Documents/AI-Projects/ETF-crewAI/frontend
+cd ETF-crewAI-dist/frontend
 npm run dev
 ```
 

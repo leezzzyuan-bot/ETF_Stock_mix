@@ -2,7 +2,7 @@
 
 > **小龙虾股票分析站** — 基于巴菲特价值投资+量价分析的A股研究平台
 > 
-> 项目路径: `/Users/lilian/Documents/AI-Projects/stock-analysis-docs-main`
+> 项目路径: 融合项目根目录下的 `stock-analysis-docs/`
 > 自动化调度: WorkBuddy (工作日 17:30 自动执行)
 > 通知渠道: 微信ClawBot
 
@@ -51,7 +51,7 @@
 ### 目录结构
 
 ```
-stock-analysis-docs-main/
+stock-analysis-docs/
 ├── daily-reports/          # 每日涨跌幅分析报告
 ├── thematic-reports/       # 专题深度研究报告
 ├── learning-notes/         # 知识库（巴菲特/量价/段永平）
@@ -128,7 +128,7 @@ ls -la thematic-reports/ | grep "2026-05"
 
 **示例查询**:
 ```bash
-cd /Users/lilian/Documents/AI-Projects/ETF-crewAI && source .venv/bin/activate
+cd ETF-crewAI-dist && source .venv/bin/activate
 python3 -c "
 import akshare as ak
 # 查询某只股票的历史行情
@@ -197,17 +197,17 @@ print(df[['日期','开盘','收盘','涨跌幅','成交量']].tail(10).to_strin
 
 **操作步骤**:
 ```bash
-cd /Users/lilian/Documents/AI-Projects/ETF-crewAI
+cd ETF-crewAI-dist
 source .venv/bin/activate
 
 # 分析当日数据（生产模式）
-python3 /Users/lilian/Documents/AI-Projects/stock-analysis-docs-main/daily_analysis.py
+./run_daily_analysis.sh
 
 # 分析指定日期（补分析）
-python3 /Users/lilian/Documents/AI-Projects/stock-analysis-docs-main/daily_analysis.py --date 2026-05-05
+./run_daily_analysis.sh --date 2026-05-05
 
 # 仅生成报告不推送（测试模式）
-python3 /Users/lilian/Documents/AI-Projects/stock-analysis-docs-main/daily_analysis.py --dry-run
+./run_daily_analysis.sh --dry-run
 ```
 
 **预期结果**:
